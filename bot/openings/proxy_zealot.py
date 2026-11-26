@@ -1,3 +1,5 @@
+from typing import Any
+
 from ares import AresBot
 from ares.behaviors.macro import AutoSupply, BuildWorkers, MacroPlan, SpawnController
 from cython_extensions import cy_closest_to, cy_distance_to_squared, cy_towards
@@ -18,6 +20,22 @@ from bot.openings.opening_base import OpeningBase
 
 PATH_THRESHOLD: int = 100
 
+SINGLE_PROXY_WORKER_OPENINGS: frozenset[str] = frozenset(
+    {
+        "MightBeProxyZealot",
+        "ProxyZealotWithAFewProbes",
+        "ProxyZealotWithAFewProbesMain",
+    }
+)
+
+OPENING_TO_PROXY_PLAN: dict[str, list] = {
+    "ProxyZealot": PROXY_ZEALOT_PLAN,
+    "ProxyZealotInMain": PROXY_ZEALOT_PLAN,
+    "ProxyZealotWithAFewProbes": PROXY_ZEALOT_PLAN_LITE_A,
+    "ProxyZealotWithAFewProbesMain": PROXY_ZEALOT_PLAN_LITE_B,
+    "MightBeProxyZealot": PROXY_ZEALOT_PLAN_FAKE,
+}
+
 
 class ProxyZealot(OpeningBase):
     probe_proxy_builder: BaseCombat
@@ -36,31 +54,25 @@ class ProxyZealot(OpeningBase):
         self._proxy_location = self._calculate_proxy_location()
         self._primary_builder_tag = 0
         self._current_build_location = None
+
         opening: str = self.ai.build_order_runner.chosen_opening
-        if opening in {
-            "ProxyZealot",
-            "ProxyZealotInMain",
-        }:
-            self._proxy_plan = PROXY_ZEALOT_PLAN
-        elif opening == "ProxyZealotWithAFewProbes":
-            self._proxy_plan = PROXY_ZEALOT_PLAN_LITE_A
-        elif opening == "ProxyZealotWithAFewProbesMain":
-            self._proxy_plan = PROXY_ZEALOT_PLAN_LITE_B
-        elif opening == "MightBeProxyZealot":
-            self._proxy_plan = PROXY_ZEALOT_PLAN_FAKE
-        else:
-            self._proxy_plan = PROXY_ZEALOT_PLAN_3G
+        self._proxy_plan = OPENING_TO_PROXY_PLAN.get(opening, PROXY_ZEALOT_PLAN_3G)
+        self._set_max_proxy_workers()
+
+    @property
+    def army_comp(self) -> dict[UnitTypeId, Any]:
+        if self.ai.build_order_runner.chosen_opening == "MightBeProxyZealot" and [
+            c
+            for c in self.ai.mediator.get_own_structures_dict[
+                UnitTypeId.CYBERNETICSCORE
+            ]
+            if c.is_ready
+        ]:
+            return {UnitTypeId.STALKER: {"proportion": 1.0, "priority": 0}}
+
+        return {UnitTypeId.ZEALOT: {"proportion": 1.0, "priority": 0}}
 
     async def on_step(self) -> None:
-        if self._proxy_complete:
-            self._max_proxy_workers = 1
-        elif self.ai.time > 30.0 and self.ai.build_order_runner.chosen_opening not in (
-            "MightBeProxyZealot",
-            "ProxyZealotWithAFewProbes",
-            "ProxyZealotWithAFewProbesMain",
-        ):
-            self._max_proxy_workers = 2
-
         if proxy_probes := self._handle_proxy_probe_assignment(
             self._max_proxy_workers, self._proxy_location
         ):
@@ -69,28 +81,7 @@ class ProxyZealot(OpeningBase):
         self._chrono_boosts({UnitTypeId.GATEWAY})
 
         macro_plan: MacroPlan = MacroPlan()
-        if self.ai.build_order_runner.chosen_opening == "MightBeProxyZealot" and [
-            c
-            for c in self.ai.mediator.get_own_structures_dict[
-                UnitTypeId.CYBERNETICSCORE
-            ]
-            if c.is_ready
-        ]:
-            macro_plan.add(
-                SpawnController(
-                    army_composition_dict={
-                        UnitTypeId.STALKER: {"proportion": 1.0, "priority": 0}
-                    }
-                )
-            )
-        else:
-            macro_plan.add(
-                SpawnController(
-                    army_composition_dict={
-                        UnitTypeId.ZEALOT: {"proportion": 1.0, "priority": 0}
-                    }
-                )
-            )
+        macro_plan.add(SpawnController(army_composition_dict=self.army_comp))
         if self.ai.time > 110.0:
             macro_plan.add(AutoSupply(self.ai.start_location))
         macro_plan.add(BuildWorkers(15))
@@ -109,6 +100,16 @@ class ProxyZealot(OpeningBase):
             target: Point2 = self.attack_target
         for z in self.ai.mediator.get_own_army_dict[UnitTypeId.ZEALOT]:
             z.attack(target)
+
+    def _set_max_proxy_workers(self) -> None:
+        if self._proxy_complete:
+            self._max_proxy_workers = 1
+        elif (
+            self.ai.time > 30.0
+            and self.ai.build_order_runner.chosen_opening
+            not in SINGLE_PROXY_WORKER_OPENINGS
+        ):
+            self._max_proxy_workers = 2
 
     async def _handle_proxy_zealot_construction(self, proxy_probes: Units) -> None:
         if not self._primary_builder_tag and proxy_probes:
