@@ -137,6 +137,14 @@ class ProbeRush(OpeningBase):
             self._keep_assigning = False
             self._max_probes_in_attack = 12
             self._build_workers = False
+        elif self.ai.build_order_runner.chosen_opening in (
+            "ProxyZealotWithAFewProbes",
+            "ProxyZealotWithAFewProbesMain",
+        ):
+            self._keep_assigning = False
+            self._max_probes_in_attack = 6
+            self._start_attack_at_time = 40.0
+            self._build_workers = True
         elif self.ai.build_order_runner.chosen_opening == "ProbeRushFast":
             self._keep_assigning = True
             self._max_probes_in_attack = 15
@@ -146,7 +154,7 @@ class ProbeRush(OpeningBase):
     def _assign_workers(self):
         if not self._initial_assignment:
             num_assigned: int = 0
-            for worker in self.ai.workers:
+            for worker in self.ai.mediator.get_units_from_role(role=UnitRole.GATHERING):
                 if num_assigned >= self._max_probes_in_attack:
                     break
 

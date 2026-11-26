@@ -11,7 +11,9 @@ BuildChoices:
     test_123:
         BotName: Test
         Cycle:
-            - NaturalTakeover
+            # - ProxyZealotWithAFewProbes
+            # - ProxyZealotWithAFewProbesMain
+            - MightBeProxyZealot
 
     Protoss:
         BotName: ProtossRace
@@ -181,6 +183,33 @@ Builds:
         ConstantWorkerProductionTill: 0
         OpeningBuildOrder:
             - 12 probe *3
+
+    # 1 pylon
+    # 40 seconds pull 6 probes
+    # 2 gateways
+    # keep building probes
+    ProxyZealotWithAFewProbes:
+        ConstantWorkerProductionTill: 0
+        OpeningBuildOrder:
+            - 12 probe *3
+
+    # 2 pylon
+    ProxyZealotWithAFewProbesMain:
+        ConstantWorkerProductionTill: 0
+        OpeningBuildOrder:
+            - 12 probe *3
+
+    # 2 pylon
+    # 15 gas
+    # resume probes after gas
+    # 19 gas
+    # stalkers
+    MightBeProxyZealot:
+        ConstantWorkerProductionTill: 0
+        OpeningBuildOrder:
+            - 12 probe *3
+            - 15 gas
+            - 24 gas
 
     ProbeRush:
         ConstantWorkerProductionTill: 22
