@@ -11,17 +11,18 @@ BuildChoices:
     test_123:
         BotName: Test
         Cycle:
-            # - ProxyZealotWithAFewProbes
-            # - ProxyZealotWithAFewProbesMain
+            - ProxyZealotWithAFewProbes
+            - ProxyZealotWithAFewProbesMain
             - MightBeProxyZealot
 
     Protoss:
         BotName: ProtossRace
         Cycle:
-            - ProxyDarkShrine
-            - NaturalTakeover
             - ProxyNexus
             - MightBeAWorkerRush
+            - ProxyZealotWithAFewProbes
+            - ProxyZealotWithAFewProbesMain
+            - MightBeProxyZealot
             - ProxyZealot
             - ProxyZealotWithProbes
             - ProbeRush
@@ -30,14 +31,17 @@ BuildChoices:
             - ProxyVoids
             - Carriers
             - ProxyZealotInMain
+            - ProxyDarkShrine
+            - NaturalTakeover
 
     Random:
         BotName: RandomRace
         Cycle:
-            - ProxyDarkShrine
-            - NaturalTakeover
             - ProxyNexus
             - MightBeAWorkerRush
+            - ProxyZealotWithAFewProbes
+            - ProxyZealotWithAFewProbesMain
+            - MightBeProxyZealot
             - ProxyZealot
             - ProxyZealotWithProbes
             - ProbeRush
@@ -46,14 +50,17 @@ BuildChoices:
             - ProxyVoids
             - Carriers
             - ProxyZealotInMain
+            - ProxyDarkShrine
+            - NaturalTakeover
 
     Terran:
         BotName: TerranRace
         Cycle:
-            - ProxyDarkShrine
-            - NaturalTakeover
             - ProxyNexus
             - MightBeAWorkerRush
+            - ProxyZealotWithAFewProbes
+            - ProxyZealotWithAFewProbesMain
+            - MightBeProxyZealot
             - ProxyZealot
             - ProxyZealotWithProbes
             - ProbeRush
@@ -62,14 +69,17 @@ BuildChoices:
             - ProxyVoids
             - Carriers
             - ProxyZealotInMain
+            - ProxyDarkShrine
+            - NaturalTakeover
 
     Zerg:
         BotName: ZergRace
         Cycle:
-            - ProxyDarkShrine
-            - NaturalTakeover
             - ProxyNexus
             - MightBeAWorkerRush
+            - ProxyZealotWithAFewProbes
+            - ProxyZealotWithAFewProbesMain
+            - MightBeProxyZealot
             - ProxyZealot
             - ProxyZealotWithProbes
             - ProbeRush
@@ -78,6 +88,8 @@ BuildChoices:
             - ProxyVoids
             - Carriers
             - ProxyZealotInMain
+            - ProxyDarkShrine
+            - NaturalTakeover
 
 Builds:
     Carriers:
@@ -186,7 +198,7 @@ Builds:
 
     # 1 pylon
     # 40 seconds pull 6 probes
-    # 2 gateways
+    # 2 gateways at 0:53
     # keep building probes
     ProxyZealotWithAFewProbes:
         ConstantWorkerProductionTill: 0
@@ -208,8 +220,8 @@ Builds:
         ConstantWorkerProductionTill: 0
         OpeningBuildOrder:
             - 12 probe *3
-            - 15 gas
-            - 24 gas
+            - 17 gas
+            - 19 gas
 
     ProbeRush:
         ConstantWorkerProductionTill: 22

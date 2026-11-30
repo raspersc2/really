@@ -83,7 +83,6 @@ PROXY_ZEALOT_PLAN_3G: list[tuple[UnitTypeId, int]] = [
 PROXY_ZEALOT_PLAN_LITE_A: list[tuple[UnitTypeId, int]] = [
     (UnitTypeId.PYLON, 1),
     (UnitTypeId.GATEWAY, 2),
-    (UnitTypeId.PYLON, 1),
 ]
 
 PROXY_ZEALOT_PLAN_LITE_B: list[tuple[UnitTypeId, int]] = [
@@ -95,6 +94,7 @@ PROXY_ZEALOT_PLAN_FAKE: list[tuple[UnitTypeId, int]] = [
     (UnitTypeId.PYLON, 2),
     (UnitTypeId.GATEWAY, 2),
     (UnitTypeId.CYBERNETICSCORE, 1),
+    (UnitTypeId.PYLON, 1),
     (UnitTypeId.ROBOTICSFACILITY, 1),
 ]
 

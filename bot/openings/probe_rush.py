@@ -102,6 +102,8 @@ class ProbeRush(OpeningBase):
         attack_target: Point2 = (
             self.attack_target
             if self.ai.time > 240.0
+            or self.ai.build_order_runner.chosen_opening
+            in ("ProxyZealotWithAFewProbes", "ProxyZealotWithAFewProbesMain")
             else self.ai.enemy_start_locations[0]
         )
 
