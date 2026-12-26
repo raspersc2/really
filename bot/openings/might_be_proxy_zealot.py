@@ -31,7 +31,12 @@ class MightBeProxyZealot(OpeningBase):
         prisms: list[Unit] = self.ai.mediator.get_own_army_dict[UnitTypeId.WARPPRISM]
         self.ground_range_combat.execute(stalkers, target=_target)
         if prisms:
-            prism_target: Point2 = cy_closest_to(_target, stalkers).position
+            # `cy_closest_to` segfaults on an empty list, so no traceback in the logs
+            prism_target: Point2 = (
+                cy_closest_to(_target, stalkers).position
+                if stalkers
+                else self._macro_location
+            )
             grid: np.ndarray = self.ai.mediator.get_air_grid
             for p in prisms:
                 man: CombatManeuver = CombatManeuver()
